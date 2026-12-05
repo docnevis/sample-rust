@@ -455,7 +455,7 @@ logq is a Rust command-line tool (edition 2024, minimum Rust 1.85) for searching
 
 - `./` (4 files, top level): logq is a Rust CLI (crate `logq` v0.3.0) for searching, counting and following structured log files. ([card](ai-docs/cards/root.md))
 - `.cargo/` (1 file): Defines three short `cargo` aliases under `[alias]` in `.cargo/config.toml`: `lint` (clippy with warnings as errors), `t` (run tests for all targets), and... ([card](ai-docs/cards/cargo.md))
-- `.github/` (1 file): Defines the GitHub Actions workflow "Docs" that runs the docnevis action to check docs on pull requests and open doc-fix pull requests on pushes to main. ([card](ai-docs/cards/github.md))
+- `.github/` (2 files): Defines the GitHub Actions workflow "Docs" that runs the docnevis action to check docs on pull requests and open doc-fix pull requests on pushes to main. ([card](ai-docs/cards/github.md))
 - `src/` (8 files): logq's src/ module: the library and binary behind the `logq` CLI, which searches, counts, tails and lists levels of structured log files. ([card](ai-docs/cards/src.md))
 - `tests/` (2 files): Integration tests for the `logq` binary, run as a user would: they invoke the compiled CLI against a fixture log file and assert on stdout, stderr, and exit... ([card](ai-docs/cards/tests.md))
 
@@ -580,13 +580,13 @@ Defines the GitHub Actions workflow "Docs" that runs the docnevis action to chec
 
 ## Key files
 
-- `.github/workflows/docs.yml`: The only file in this module. Sets triggers (pull_request, push to main), permissions, concurrency, and one job `docnevis` that checks out the repo and runs docnevis/docnevis@v1 in mode and fail-on values chosen by event type.
+- `.github/workflows/docs.yml`: The only file in this module. Sets triggers (pull_request, push to main), permissions, concurrency, and one job `docnevis` that checks out the repo and runs docnevis/docnevis@v0.1.0 in mode and fail-on values chosen by event type.
 
 ## Public surface
 
 - Workflow name `Docs` and job id `docnevis` (CI entry point, not called by other code)
 - Triggers: `pull_request` (all) and `push` to branch `main`
-- Action inputs passed to docnevis/docnevis@v1: `mode` ('report' on PRs, 'pr' on push) and `fail-on` ('any' on PRs, 'never' on push)
+- Action inputs passed to docnevis/docnevis@v0.1.0: `mode` ('report' on PRs, 'pr' on push) and `fail-on` ('any' on PRs, 'never' on push)
 - Required secret: `ANTHROPIC_API_KEY`
 
 ## How it works
@@ -599,7 +599,7 @@ The workflow runs on every pull request and on every push to main. On pull reque
 - The `mode` and `fail-on` values are chosen by expression on `github.event_name`. Changing one without the other changes whether PRs block or pushes open fix PRs.
 - `contents: write` and `pull-requests: write` are required for the push path to open or update PRs. Dropping them breaks that path.
 - `cancel-in-progress` is true only for pull_request events; push runs wait instead of cancelling, so a queued push run is replaced rather than the running one.
-- The action is pinned to `docnevis/docnevis@v1`, so upstream changes released under v1 take effect without a change in this repo.
+- The action is pinned to `docnevis/docnevis@v0.1.0`, so it runs that fixed release; moving to another version requires editing this workflow.
 - Without `ANTHROPIC_API_KEY` in repo secrets, the action cannot make its AI calls. Forked PRs do not receive secrets, so the check may not run for them.
 - Runs on every push to main can open or update a PR with doc fixes, so changes to triggers or branches affect that automation.
 

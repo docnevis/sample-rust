@@ -6,13 +6,13 @@ the text outside them freely.
 
 ## Overview
 
-<!-- docnevis:begin id=agents-overview source=b81a7b4211f3dd43 -->
+<!-- docnevis:begin id=agents-overview source=03ea93ace9f307be -->
 logq is a Rust command-line tool (edition 2024, minimum Rust 1.85) for searching, counting and following structured log files. The CLI is built with clap and uses four subcommands, `search`, `count`, `levels` and `tail`, defined as variants of the `Command` enum. Output can be text, JSON, logfmt or CSV through the `OutputFormat` enum. `count --by` groups results by level, target or hour. Settings such as `LOGQ_FILE`, `LOGQ_FORMAT` and `LOGQ_MAX_LINE` can come from environment variables, and `NO_COLOR` is respected. Errors are variants of `LogqError`, and each one maps to its own process exit code. The release build produces the binary `target/release/logq`.
 <!-- docnevis:end -->
 
 ## Commands
 
-<!-- docnevis:begin id=agents-commands source=b81a7b4211f3dd43 -->
+<!-- docnevis:begin id=agents-commands source=03ea93ace9f307be -->
 - `cargo build --release`: Build release binary
 - `make build`: Build release binary
 - `cargo test --all-targets`: Run tests
@@ -37,7 +37,7 @@ logq is a Rust command-line tool (edition 2024, minimum Rust 1.85) for searching
 <!-- docnevis:begin id=agents-layout -->
 - `./` (4 files, top level): logq is a Rust CLI (crate `logq` v0.3.0) for searching, counting and following structured log files. ([card](ai-docs/cards/root.md))
 - `.cargo/` (1 file): Defines three short `cargo` aliases under `[alias]` in `.cargo/config.toml`: `lint` (clippy with warnings as errors), `t` (run tests for all targets), and... ([card](ai-docs/cards/cargo.md))
-- `.github/` (1 file): Defines the GitHub Actions workflow "Docs" that runs the docnevis action to check docs on pull requests and open doc-fix pull requests on pushes to main. ([card](ai-docs/cards/github.md))
+- `.github/` (2 files): Defines the GitHub Actions workflow "Docs" that runs the docnevis action to check docs on pull requests and open doc-fix pull requests on pushes to main. ([card](ai-docs/cards/github.md))
 - `src/` (8 files): logq's src/ module: the library and binary behind the `logq` CLI, which searches, counts, tails and lists levels of structured log files. ([card](ai-docs/cards/src.md))
 - `tests/` (2 files): Integration tests for the `logq` binary, run as a user would: they invoke the compiled CLI against a fixture log file and assert on stdout, stderr, and exit... ([card](ai-docs/cards/tests.md))
 <!-- docnevis:end -->
