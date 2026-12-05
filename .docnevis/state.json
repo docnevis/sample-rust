@@ -2,9 +2,9 @@
   "version": 1,
   "sources": {
     "github.com/docnevis/sample-rust": {
-      "commit": "d856793b6725cbf06171abe75cc5ea5cca60d0f3",
+      "commit": "9d9fa8ebb7df801c4348078cb995389094cfbafd",
       "facts_sha256": "cda0b73f02a71148110944751ca4a9a9e249544dd1d81ada6285f7944f0ec20d",
-      "synced_at": "2026-12-05T15:30:51+00:00"
+      "synced_at": "2026-12-05T15:51:17+00:00"
     }
   }
 }

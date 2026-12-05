@@ -1,7 +1,7 @@
 ---
 module: .github/
 files: 2
-source: d0b638c9ca3f42f1
+source: e2a8a61082ddbc16
 generated_by: DocNevis (claude-haiku-5-5)
 ---
 
@@ -13,13 +13,14 @@ Defines the GitHub Actions workflow "Docs" that runs the docnevis action to chec
 
 ## Key files
 
-- `.github/workflows/docs.yml`: The only file in this module. Sets triggers (pull_request, push to main), permissions, concurrency, and one job `docnevis` that checks out the repo and runs docnevis/docnevis@v0.1.1 in mode and fail-on values chosen by event type.
+- `.github/workflows/docs.yml`: Sets triggers (pull_request, push to main), permissions, concurrency, and one job `docnevis` that checks out the repo and runs docnevis/docnevis@v0.1.2 in mode and fail-on values chosen by event type.
+- `.github/dependabot.yml`: Weekly Dependabot updates for the GitHub Actions used here, so a new docnevis release arrives as a pull request.
 
 ## Public surface
 
 - Workflow name `Docs` and job id `docnevis` (CI entry point, not called by other code)
 - Triggers: `pull_request` (all) and `push` to branch `main`
-- Action inputs passed to docnevis/docnevis@v0.1.1: `mode` ('report' on PRs, 'pr' on push) and `fail-on` ('any' on PRs, 'never' on push)
+- Action inputs passed to docnevis/docnevis@v0.1.2: `mode` ('report' on PRs, 'pr' on push) and `fail-on` ('any' on PRs, 'never' on push)
 - Required secret: `ANTHROPIC_API_KEY`
 
 ## How it works
@@ -32,6 +33,6 @@ The workflow runs on every pull request and on every push to main. On pull reque
 - The `mode` and `fail-on` values are chosen by expression on `github.event_name`. Changing one without the other changes whether PRs block or pushes open fix PRs.
 - `contents: write` and `pull-requests: write` are required for the push path to open or update PRs. Dropping them breaks that path.
 - `cancel-in-progress` is true only for pull_request events; push runs wait instead of cancelling, so a queued push run is replaced rather than the running one.
-- The action is pinned to `docnevis/docnevis@v0.1.1`, so it runs that fixed release; moving to another version requires editing this workflow.
+- The action is pinned to `docnevis/docnevis@v0.1.2`, so it runs that fixed release; moving to another version requires editing this workflow, which Dependabot's weekly pull requests do.
 - Without `ANTHROPIC_API_KEY` in repo secrets, the action cannot make its AI calls. Forked PRs do not receive secrets, so the check may not run for them.
 - Runs on every push to main can open or update a PR with doc fixes, so changes to triggers or branches affect that automation.
