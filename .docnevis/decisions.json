@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "decisions": [
+    {
+      "doc": "docs/cli-reference.md",
+      "kind": "incomplete",
+      "fact_type": "cli_command",
+      "names": [
+        "levels"
+      ],
+      "block": "1c3bb150874cfa6d",
+      "reason": "The sentence lists only the commands whose output `--format` affects: `search` and `tail` print records and `count` prints groups. `levels` takes no arguments and just lists the levels logq knows. Nothing in the code facts shows that `--format` affects its output, so adding it isn't supported and leaving it out looks intentional.",
+      "by": "claude-opus-5-5",
+      "date": "2026-12-01"
+    }
+  ]
+}
