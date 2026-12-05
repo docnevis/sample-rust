@@ -6,13 +6,13 @@ the text outside them freely.
 
 ## Overview
 
-<!-- docnevis:begin id=agents-overview source=03ea93ace9f307be -->
+<!-- docnevis:begin id=agents-overview source=1cecbf596b427514 -->
 logq is a Rust command-line tool (edition 2024, minimum Rust 1.85) for searching, counting and following structured log files. The CLI is built with clap and uses four subcommands, `search`, `count`, `levels` and `tail`, defined as variants of the `Command` enum. Output can be text, JSON, logfmt or CSV through the `OutputFormat` enum. `count --by` groups results by level, target or hour. Settings such as `LOGQ_FILE`, `LOGQ_FORMAT` and `LOGQ_MAX_LINE` can come from environment variables, and `NO_COLOR` is respected. Errors are variants of `LogqError`, and each one maps to its own process exit code. The release build produces the binary `target/release/logq`.
 <!-- docnevis:end -->
 
 ## Commands
 
-<!-- docnevis:begin id=agents-commands source=03ea93ace9f307be -->
+<!-- docnevis:begin id=agents-commands source=1cecbf596b427514 -->
 - `cargo build --release`: Build release binary
 - `make build`: Build release binary
 - `cargo test --all-targets`: Run tests
