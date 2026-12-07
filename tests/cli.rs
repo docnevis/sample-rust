@@ -82,6 +82,19 @@ fn tail_as_csv() {
 }
 
 #[test]
+fn head_as_csv() {
+    let o = logq(&["-f", LOG, "--format", "csv", "head", "-n", "1"]);
+    assert_eq!(
+        stdout(&o),
+        "line,timestamp,level,target,message\n1,2026-11-30T09:00:01Z,INFO,server,listening on 0.0.0.0:8080\n"
+    );
+    // More than the file has: every record, the same as the whole tail.
+    let all = logq(&["-f", LOG, "--format", "csv", "head", "-n", "500"]);
+    let every = logq(&["-f", LOG, "--format", "csv", "tail", "-n", "500"]);
+    assert_eq!(stdout(&all), stdout(&every));
+}
+
+#[test]
 fn levels_least_serious_first() {
     assert_eq!(
         stdout(&logq(&["levels"])),

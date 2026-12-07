@@ -56,6 +56,12 @@ pub enum Command {
         #[arg(long, value_enum, default_value_t = GroupBy::Level)]
         by: GroupBy,
     },
+    /// Print the first records of the file.
+    Head {
+        /// How many records.
+        #[arg(short = 'n', long, default_value_t = 10)]
+        lines: usize,
+    },
     /// Print the last records of the file.
     Tail {
         /// How many records.
