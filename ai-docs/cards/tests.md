@@ -1,7 +1,7 @@
 ---
 module: tests/
 files: 2
-source: 714994a6614621f0
+source: ae8481bbcde61ac6
 generated_by: DocNevis (claude-haiku-5-5)
 ---
 
@@ -13,14 +13,14 @@ Integration tests for the `logq` binary, run as a user would: they invoke the co
 
 ## Key files
 
-- `tests/cli.rs`: Test suite. Helper `logq` runs the binary via CARGO_BIN_EXE_logq with LOGQ_FILE, LOGQ_FORMAT, LOGQ_MAX_LINE cleared and NO_COLOR=1; `stdout` helper decodes output. Tests cover search, quiet, count, tail, levels, and error exit codes.
+- `tests/cli.rs`: Test suite. Helper `logq` runs the binary via CARGO_BIN_EXE_logq with LOGQ_FILE, LOGQ_FORMAT, LOGQ_MAX_LINE cleared and NO_COLOR=1; `stdout` helper decodes output. Tests cover search, quiet, count, tail, head, levels, and error exit codes.
 - `tests/data/app.log`: Fixture log (10 lines, one malformed line 'this line is not a log record'). Format: RFC3339 timestamp, LEVEL, target, message. Tests assert exact output against these lines.
 
 ## Public surface
 
 - Binary `logq` (built from the crate; used via env!("CARGO_BIN_EXE_logq"))
 - CLI flags exercised: -f/--file, --format (json, csv, logfmt), -q/--quiet, --level, --since/-s, --by, -n
-- Subcommands exercised: search, count --by target, tail -n, levels
+- Subcommands exercised: search, count --by target, tail -n, head -n, levels
 - Env vars read by the binary: LOGQ_FILE, LOGQ_FORMAT, LOGQ_MAX_LINE, NO_COLOR
 - Exit codes asserted: 0 success, 1 no match, 2 unreadable file, 3 empty/blank search pattern, 4 non-log file, 5 invalid LOGQ_MAX_LINE, 6 unparseable --since timestamp
 

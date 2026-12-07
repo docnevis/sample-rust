@@ -10,7 +10,7 @@ logq is invoked as:
 logq [global flags] <command> [command flags]
 ```
 
-There are four commands: `search`, `count`, `tail` and `levels`. Three flags are global, so they can go before or after the command name:
+There are five commands: `search`, `count`, `head`, `tail` and `levels`. Three flags are global, so they can go before or after the command name:
 
 - `-f`/`--file`: the log file to read. You can also set it with `LOGQ_FILE`.
 - `--format`: the output format. You can also set it with `LOGQ_FORMAT`.
@@ -40,6 +40,7 @@ logq cuts lines longer than the maximum line length (in bytes) before parsing th
 | Command | Description | Arguments |
 | --- | --- | --- |
 | `count` | Count records per level, target or hour. | none |
+| `head` | Print the first records of the file. | none |
 | `levels` | List the levels logq knows, least serious first. | none |
 | `search` | Print the records whose message contains a text. | pattern: String, the text to find in the message (positional). |
 | `tail` | Print the last records of the file. | none |
@@ -56,7 +57,7 @@ logq cuts lines longer than the maximum line length (in bytes) before parsing th
 | `ignore-case` | -i | search | false | none | Match the text in any case. |
 | `level` | -l | search | none | none | Only records at this level or more serious. |
 | `limit` | -n | search | 100 | none | Print at most this many records. |
-| `lines` | -n | tail | 10 | none | How many records. |
+| `lines` | -n | head, tail | 10 | none | How many records. |
 | `quiet` | -q | global | false | none | Print nothing; only the exit code tells the result. |
 | `since` | -s | search | none | none | Only records at or after this timestamp (RFC 3339, as the log writes it). |
 | `target` | -t | search | none | none | Only records from this target (the part before the colon). |
@@ -97,7 +98,7 @@ logq -f app.log search timeout -t db -i
 
 ## Output formats
 
-`--format` (or `LOGQ_FORMAT`) chooses the output format: `text` (the default), `json`, `csv` or `logfmt`. The format applies to the records printed by `search` and `tail`, and to the groups printed by `count`.
+`--format` (or `LOGQ_FORMAT`) chooses the output format: `text` (the default), `json`, `csv` or `logfmt`. The format applies to the records printed by `search`, `head` and `tail`, and to the groups printed by `count`.
 
 **text** writes records much as they appear in the log file. The level is padded to five characters:
 
@@ -137,7 +138,7 @@ line,timestamp,level,target,message
 | 4 | The input has no log records at all. |
 | 5 | A setting from the environment is invalid, such as a non-numeric `LOGQ_MAX_LINE`. |
 
-`count`, `tail` and `levels` exit with 0 when they succeed. Exit code 4 applies to every command that reads input, including `search`. An empty input is therefore an error (4), which is different from a search with no matches (1).
+`count`, `head`, `tail` and `levels` exit with 0 when they succeed. Exit code 4 applies to every command that reads input, including `search`. An empty input is therefore an error (4), which is different from a search with no matches (1).
 
 For errors (codes 2 to 5), logq prints one line to standard error starting with `logq: `, for example:
 

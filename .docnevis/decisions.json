@@ -8,10 +8,23 @@
       "names": [
         "levels"
       ],
-      "block": "1c3bb150874cfa6d",
-      "reason": "The sentence lists only the commands whose output `--format` affects: `search` and `tail` print records and `count` prints groups. `levels` takes no arguments and just lists the levels logq knows. Nothing in the code facts shows that `--format` affects its output, so adding it isn't supported and leaving it out looks intentional.",
+      "block": "da0ea7ef740d06cb",
+      "reason": "The sentence lists the commands whose output the format applies to. `head` prints records, just as `search` and `tail` do, so it belongs in the list. `levels` only lists level names, and nothing in the facts says the format applies to it, so it is left out. Left out on purpose: levels.",
       "by": "claude-opus-5-5",
-      "date": "2026-12-01"
+      "date": "2026-12-07"
+    },
+    {
+      "doc": "docs/development.md",
+      "kind": "incomplete",
+      "fact_type": "cli_command",
+      "names": [
+        "head",
+        "search"
+      ],
+      "block": "3dbc6896c70e2eaf",
+      "reason": "This list describes what the end-to-end tests in `tests/cli.rs` check. It is not meant to name every CLI command. A search is already covered by \"a search filtered by level\". Adding `head` would claim a test that the facts do not show exists.",
+      "by": "claude-opus-5-5",
+      "date": "2026-12-07"
     }
   ]
 }

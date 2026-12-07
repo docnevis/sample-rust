@@ -11,26 +11,27 @@
    {"name": "prefix", "fields": {"command": "$(HOME)/.local", "dependencies": "n/a"}},
    {"name": "test", "fields": {"command": "cargo test --all-targets", "dependencies": "none"}}
   ]},
-  {"file": "src/cli.rs", "type": "cli_command#fields", "key": "f4afd7400f85cca0", "facts": [
+  {"file": "src/cli.rs", "type": "cli_command#fields", "key": "6fd2a572d5963a64", "facts": [
    {"name": "count", "fields": {"arguments": "none"}},
+   {"name": "head", "fields": {"arguments": "none"}},
    {"name": "levels", "fields": {"arguments": "none"}},
-   {"name": "search", "fields": {"arguments": "pattern: String, the text to find in the message (positional)."}},
+   {"name": "search", "fields": {"arguments": "pattern: String, the text to find in the message (positional); options level, target, since, ignore_case and limit are flags, not positional arguments."}},
    {"name": "tail", "fields": {"arguments": "none"}}
   ]},
-  {"file": "src/cli.rs", "type": "cli_flag#fields", "key": "4c3fcab8b87a82db", "facts": [
+  {"file": "src/cli.rs", "type": "cli_flag#fields", "key": "9373e507681025bb", "facts": [
    {"name": "by", "fields": {"command": "count", "default": "GroupBy::Level", "env": "none", "short": "none"}},
    {"name": "file", "fields": {"command": "global", "default": "none", "env": "LOGQ_FILE", "short": "-f"}},
    {"name": "format", "fields": {"command": "global", "default": "OutputFormat::Text", "env": "LOGQ_FORMAT", "short": "none"}},
-   {"name": "ignorecase", "fields": {"command": "search", "default": "false", "env": "none", "short": "-i"}},
+   {"name": "ignorecase", "fields": {"command": "search", "default": "none", "env": "none", "short": "-i"}},
    {"name": "level", "fields": {"command": "search", "default": "none", "env": "none", "short": "-l"}},
    {"name": "limit", "fields": {"command": "search", "default": "100", "env": "none", "short": "-n"}},
-   {"name": "lines", "fields": {"command": "tail", "default": "10", "env": "none", "short": "-n"}},
-   {"name": "quiet", "fields": {"command": "global", "default": "false", "env": "none", "short": "-q"}},
+   {"name": "lines", "fields": {"command": "head, tail", "default": "10", "env": "none", "short": "-n"}},
+   {"name": "quiet", "fields": {"command": "global", "default": "none", "env": "none", "short": "-q"}},
    {"name": "since", "fields": {"command": "search", "default": "none", "env": "none", "short": "-s"}},
    {"name": "target", "fields": {"command": "search", "default": "none", "env": "none", "short": "-t"}}
   ]},
-  {"file": "src/cli.rs", "type": "env_var#fields", "key": "468799e54e3adbe0", "facts": [
-   {"name": "logqfile", "fields": {"default": "standard input", "effect": "Sets the log file to read when the -f/--file option is not given; standard input is read when neither is set."}},
+  {"file": "src/cli.rs", "type": "env_var#fields", "key": "e6f48d20b0d3a91d", "facts": [
+   {"name": "logqfile", "fields": {"default": "none", "effect": "Sets the log file to read when the --file option is not given; standard input is read when neither is set."}},
    {"name": "logqformat", "fields": {"default": "text", "effect": "Sets the output format when the --format option is not given."}}
   ]},
   {"file": "src/config.rs", "type": "env_var#fields", "key": "88a8f575a4f1db84", "facts": [
@@ -50,7 +51,7 @@
    {"name": "logfmt", "fields": {"is_default": "false"}},
    {"name": "text", "fields": {"is_default": "true"}}
   ]},
-  {"file": "src/query.rs", "type": "count_grouping#fields", "key": "36e40382b668aaf3", "facts": [
+  {"file": "src/query.rs", "type": "count_grouping#fields", "key": "9637d6858bba96c1", "facts": [
    {"name": "hour", "fields": {"is_default": "false"}},
    {"name": "level", "fields": {"is_default": "true"}},
    {"name": "target", "fields": {"is_default": "false"}}
@@ -65,16 +66,17 @@
  ],
  "values": [
   {"type": "cli_command", "name": "count", "window": "85e56ecfe437bf76", "fields": {"arguments": "none"}},
+  {"type": "cli_command", "name": "head", "window": "6b32a8baee057b6c", "fields": {"arguments": "none"}},
   {"type": "cli_command", "name": "levels", "window": "5a858e7e05056dce", "fields": {"arguments": "none"}},
   {"type": "cli_command", "name": "search", "window": "0b60e9f6f37cee28", "fields": {"arguments": "pattern: String, the text to find in the message (positional)."}},
   {"type": "cli_command", "name": "tail", "window": "6267a80b3dd7f1a4", "fields": {"arguments": "none"}},
   {"type": "cli_flag", "name": "by", "window": "9d60e6765dd57f58", "fields": {"command": "count", "env": "none", "short": "none"}},
-  {"type": "cli_flag", "name": "file", "window": "5870d2d3bc0e8cdb", "fields": {"command": "global", "default": "none", "short": "-f"}},
+  {"type": "cli_flag", "name": "file", "window": "dccdd022c7a3a738", "fields": {"command": "global", "default": "none", "short": "-f"}},
   {"type": "cli_flag", "name": "format", "window": "31f3879c94271169", "fields": {"command": "global", "short": "none"}},
   {"type": "cli_flag", "name": "ignore-case", "window": "c55c4aae32a266de", "fields": {"command": "search", "default": "false", "env": "none", "short": "-i"}},
   {"type": "cli_flag", "name": "level", "window": "309a62170905316b", "fields": {"command": "search", "default": "none", "env": "none", "short": "-l"}},
   {"type": "cli_flag", "name": "limit", "window": "150b8ed1b0761f60", "fields": {"command": "search", "env": "none", "short": "-n"}},
-  {"type": "cli_flag", "name": "lines", "window": "497b32e355f0678e", "fields": {"command": "tail", "env": "none", "short": "-n"}},
+  {"type": "cli_flag", "name": "lines", "window": "9b3503aae283b656", "fields": {"command": "head, tail", "env": "none", "short": "-n"}},
   {"type": "cli_flag", "name": "quiet", "window": "6d030252e78e388d", "fields": {"command": "global", "default": "false", "env": "none", "short": "-q"}},
   {"type": "cli_flag", "name": "since", "window": "57b97c8cc1fdbb87", "fields": {"command": "search", "default": "none", "env": "none", "short": "-s"}},
   {"type": "cli_flag", "name": "target", "window": "417bc7a671566cbf", "fields": {"command": "search", "default": "none", "env": "none", "short": "-t"}},
@@ -108,100 +110,102 @@
   {"type": "output_format", "name": "text", "window": "baecf2a44d9ab363", "fields": {"is_default": "true"}}
  ],
  "docs": [
-  {"doc": "README.md", "type": "cli_command", "key": "d07a6661d1f05210", "lines": []},
+  {"doc": "README.md", "type": "cli_command", "key": "8789fb89faa6ce37", "lines": [
+   {"line": 3, "names": ["count", "search"], "quote": "Search, count and follow structured log files from the command line."}
+  ]},
   {"doc": "README.md", "type": "cli_flag", "key": "3720eef4b0986e38", "lines": []},
   {"doc": "README.md", "type": "count_grouping", "key": "2026a9dd405a7b9c", "lines": []},
   {"doc": "README.md", "type": "env_var", "key": "97886df81fa2e980", "lines": []},
   {"doc": "README.md", "type": "exit_code", "key": "a7cef40de83f82e3", "lines": []},
   {"doc": "README.md", "type": "log_level", "key": "7e958cd96366b64b", "lines": []},
   {"doc": "README.md", "type": "output_format", "key": "fc51cdb179ced3cc", "lines": []},
-  {"doc": "docs/cli-reference.md", "type": "cli_command", "key": "43439febee951d19", "lines": [
-   {"line": 13, "names": ["count", "levels", "search", "tail"], "quote": "There are four commands: `search`, `count`, `tail` and `levels`. Three flags are global, so they can go before or after the command name:"},
+  {"doc": "docs/cli-reference.md", "type": "cli_command", "key": "2860222e1de56110", "lines": [
+   {"line": 13, "names": ["count", "head", "levels", "search", "tail"], "quote": "There are five commands: `search`, `count`, `head`, `tail` and `levels`. Three flags are global, so they can go before or after the command name:"},
    {"line": 19, "names": ["levels"], "quote": "If no file is given, logq reads standard input. `levels` never reads any input. It only prints the known level names."},
    {"line": 42, "names": ["count"], "quote": "| `count` | Count records per level, target or hour. | none |"},
-   {"line": 43, "names": ["levels"], "quote": "| `levels` | List the levels logq knows, least serious first. | none |"},
-   {"line": 44, "names": ["search"], "quote": "| `search` | Print the records whose message contains a text. | pattern: String, the text to find in the message (positional). |"},
-   {"line": 45, "names": ["tail"], "quote": "| `tail` | Print the last records of the file. | none |"},
-   {"line": 53, "names": ["count"], "quote": "| `by` | none | count | level | none | What to group by. |"},
-   {"line": 56, "names": ["search"], "quote": "| `ignore-case` | -i | search | false | none | Match the text in any case. |"},
-   {"line": 57, "names": ["search"], "quote": "| `level` | -l | search | none | none | Only records at this level or more serious. |"},
-   {"line": 58, "names": ["search"], "quote": "| `limit` | -n | search | 100 | none | Print at most this many records. |"},
-   {"line": 59, "names": ["tail"], "quote": "| `lines` | -n | tail | 10 | none | How many records. |"},
-   {"line": 61, "names": ["search"], "quote": "| `since` | -s | search | none | none | Only records at or after this timestamp (RFC 3339, as the log writes it). |"},
-   {"line": 62, "names": ["search"], "quote": "| `target` | -t | search | none | none | Only records from this target (the part before the colon). |"},
-   {"line": 77, "names": ["levels"], "quote": "From least to most serious, the levels are `TRACE`, `DEBUG`, `INFO`, `WARN` and `ERROR`. `logq levels` prints them in that order."},
-   {"line": 79, "names": ["search"], "quote": "`search` keeps the records whose message contains the pattern. You can narrow the search with these flags:"},
-   {"line": 90, "names": ["search"], "quote": "logq -f app.log search GET --level warn"},
-   {"line": 91, "names": ["search"], "quote": "logq -f app.log search timeout -t db -i"},
-   {"line": 94, "names": ["count"], "quote": "`count` groups all records by level (the default), by target or by hour (`--by level|target|hour`). An hour key is the first 13 characters of the timestamp, such as `2026-11-30T09`. Groups are listed largest first, and groups with the same count are listed in name order."},
-   {"line": 96, "names": ["tail"], "quote": "`tail` prints the last `-n`/`--lines` records (default 10), oldest first. If the input has fewer records, it prints them all."},
-   {"line": 100, "names": ["count", "search", "tail"], "quote": "The format applies to the records printed by `search` and `tail`, and to the groups printed by `count`."},
-   {"line": 108, "names": ["count"], "quote": "On a terminal, the level is coloured: dim for `TRACE` and `DEBUG`, green for `INFO`, yellow for `WARN` and red for `ERROR`. The test suite sets `NO_COLOR` and gets plain output. For `count`, each line holds a key padded to the width of the longest key, two spaces, then the count:"},
-   {"line": 133, "names": ["search"], "quote": "| 0 | The command succeeded. For `search`, at least one record matched. |"},
-   {"line": 134, "names": ["search"], "quote": "| 1 | `search` found no matching records. This is not an error, and nothing is printed to standard error. |"},
-   {"line": 140, "names": ["count", "levels", "search", "tail"], "quote": "`count`, `tail` and `levels` exit with 0 when they succeed. Exit code 4 applies to every command that reads input, including `search`."},
-   {"line": 151, "names": ["search"], "quote": "if logq -f app.log -q search \"connection reset\" --level error; then"}
+   {"line": 43, "names": ["head"], "quote": "| `head` | Print the first records of the file. | none |"},
+   {"line": 44, "names": ["levels"], "quote": "| `levels` | List the levels logq knows, least serious first. | none |"},
+   {"line": 45, "names": ["search"], "quote": "| `search` | Print the records whose message contains a text. | pattern: String, the text to find in the message (positional). |"},
+   {"line": 46, "names": ["tail"], "quote": "| `tail` | Print the last records of the file. | none |"},
+   {"line": 54, "names": ["count"], "quote": "| `by` | none | count | level | none | What to group by. |"},
+   {"line": 57, "names": ["search"], "quote": "| `ignore-case` | -i | search | false | none | Match the text in any case. |"},
+   {"line": 58, "names": ["search"], "quote": "| `level` | -l | search | none | none | Only records at this level or more serious. |"},
+   {"line": 59, "names": ["search"], "quote": "| `limit` | -n | search | 100 | none | Print at most this many records. |"},
+   {"line": 60, "names": ["head", "tail"], "quote": "| `lines` | -n | head, tail | 10 | none | How many records. |"},
+   {"line": 62, "names": ["search"], "quote": "| `since` | -s | search | none | none | Only records at or after this timestamp (RFC 3339, as the log writes it). |"},
+   {"line": 63, "names": ["search"], "quote": "| `target` | -t | search | none | none | Only records from this target (the part before the colon). |"},
+   {"line": 78, "names": ["levels"], "quote": "From least to most serious, the levels are `TRACE`, `DEBUG`, `INFO`, `WARN` and `ERROR`. `logq levels` prints them in that order. Levels in log lines can be written in any case, and `WARNING` counts as `WARN`."},
+   {"line": 80, "names": ["search"], "quote": "`search` keeps the records whose message contains the pattern. You can narrow the search with these flags:"},
+   {"line": 91, "names": ["search"], "quote": "logq -f app.log search GET --level warn"},
+   {"line": 92, "names": ["search"], "quote": "logq -f app.log search timeout -t db -i"},
+   {"line": 95, "names": ["count"], "quote": "`count` groups all records by level (the default), by target or by hour (`--by level|target|hour`). An hour key is the first 13 characters of the timestamp, such as `2026-11-30T09`. Groups are listed largest first, and groups with the same count are listed in name order."},
+   {"line": 97, "names": ["tail"], "quote": "`tail` prints the last `-n`/`--lines` records (default 10), oldest first. If the input has fewer records, it prints them all."},
+   {"line": 101, "names": ["count", "head", "search", "tail"], "quote": "`--format` (or `LOGQ_FORMAT`) chooses the output format: `text` (the default), `json`, `csv` or `logfmt`. The format applies to the records printed by `search`, `head` and `tail`, and to the groups printed by `count`."},
+   {"line": 109, "names": ["count"], "quote": "On a terminal, the level is coloured: dim for `TRACE` and `DEBUG`, green for `INFO`, yellow for `WARN` and red for `ERROR`. The test suite sets `NO_COLOR` and gets plain output. For `count`, each line holds a key padded to the width of the longest key, two spaces, then the count:"},
+   {"line": 134, "names": ["search"], "quote": "| 0 | The command succeeded. For `search`, at least one record matched. |"},
+   {"line": 135, "names": ["search"], "quote": "| 1 | `search` found no matching records. This is not an error, and nothing is printed to standard error. |"},
+   {"line": 141, "names": ["count", "head", "levels", "search", "tail"], "quote": "`count`, `head`, `tail` and `levels` exit with 0 when they succeed. Exit code 4 applies to every command that reads input, including `search`. An empty input is therefore an error (4), which is different from a search with no matches (1)."},
+   {"line": 152, "names": ["search"], "quote": "if logq -f app.log -q search \"connection reset\" --level error; then"}
   ]},
-  {"doc": "docs/cli-reference.md", "type": "cli_flag", "key": "a9b783a4c4d65498", "lines": [
-   {"line": 15, "names": ["--file", "-f"], "quote": "- `-f`/`--file`: the log file to read. You can also set it with `LOGQ_FILE`."},
-   {"line": 16, "names": ["--format"], "quote": "- `--format`: the output format. You can also set it with `LOGQ_FORMAT`."},
-   {"line": 17, "names": ["--quiet", "-q"], "quote": "- `-q`/`--quiet`: print nothing."},
-   {"line": 53, "names": ["by"], "quote": "| `by` | none | count | level | none | What to group by. |"},
-   {"line": 54, "names": ["file"], "quote": "| `file` | -f | global | none | LOGQ_FILE | Log file to read; standard input when left out. |"},
-   {"line": 55, "names": ["format"], "quote": "| `format` | none | global | text | LOGQ_FORMAT | Output format. |"},
-   {"line": 56, "names": ["ignore-case"], "quote": "| `ignore-case` | -i | search | false | none | Match the text in any case. |"},
-   {"line": 57, "names": ["level"], "quote": "| `level` | -l | search | none | none | Only records at this level or more serious. |"},
-   {"line": 58, "names": ["limit"], "quote": "| `limit` | -n | search | 100 | none | Print at most this many records. |"},
-   {"line": 59, "names": ["lines"], "quote": "| `lines` | -n | tail | 10 | none | How many records. |"},
-   {"line": 60, "names": ["quiet"], "quote": "| `quiet` | -q | global | false | none | Print nothing; only the exit code tells the result. |"},
-   {"line": 61, "names": ["since"], "quote": "| `since` | -s | search | none | none | Only records at or after this timestamp (RFC 3339, as the log writes it). |"},
-   {"line": 62, "names": ["target"], "quote": "| `target` | -t | search | none | none | Only records from this target (the part before the colon). |"},
-   {"line": 81, "names": ["--level", "-l"], "quote": "- `-l`/`--level`: a minimum level. For example, `--level warn` keeps `WARN` and `ERROR` records."},
-   {"line": 82, "names": ["--target", "-t"], "quote": "- `-t`/`--target`: keep only records whose target (the part before the colon) is exactly the given name."},
-   {"line": 83, "names": ["--since", "-s"], "quote": "- `-s`/`--since`: keep only records at or after this timestamp (RFC 3339, as the log writes it)."},
-   {"line": 84, "names": ["--ignore-case", "--target", "-i"], "quote": "- `-i`/`--ignore-case`: match the pattern in any case. Without it, matching is case-sensitive. The flag only affects the pattern, not `--target`."},
-   {"line": 85, "names": ["--limit", "-n"], "quote": "- `-n`/`--limit`: print at most this many matching records, in file order (default 100)."},
-   {"line": 90, "names": ["--level", "-f"], "quote": "logq -f app.log search GET --level warn"},
-   {"line": 91, "names": ["-i", "-t"], "quote": "logq -f app.log search timeout -t db -i"},
-   {"line": 94, "names": ["--by"], "quote": "`count` groups all records by level (the default), by target or by hour (`--by level|target|hour`). An hour key is the first 13 characters of the timestamp, such as `2026-11-30T09`. Groups are listed largest first, and groups with the same count are listed in name order."},
-   {"line": 96, "names": ["--lines", "-n"], "quote": "`tail` prints the last `-n`/`--lines` records (default 10), oldest first. If the input has fewer records, it prints them all."},
-   {"line": 100, "names": ["--format"], "quote": "`--format` (or `LOGQ_FORMAT`) chooses the output format: `text` (the default), `json`, `csv` or `logfmt`. The format applies to the records printed by `search` and `tail`, and to the groups printed by `count`."},
-   {"line": 148, "names": ["--quiet", "-q"], "quote": "`-q`/`--quiet` stops all normal output, but the exit code stays the same. This lets scripts use logq as a test:"},
-   {"line": 151, "names": ["--level", "-f", "-q"], "quote": "if logq -f app.log -q search \"connection reset\" --level error; then"}
+  {"doc": "docs/cli-reference.md", "type": "cli_flag", "key": "9b3e05c003c658b3", "lines": [
+   {"line": 15, "names": ["file"], "quote": "- `-f`/`--file`: the log file to read. You can also set it with `LOGQ_FILE`."},
+   {"line": 16, "names": ["format"], "quote": "- `--format`: the output format. You can also set it with `LOGQ_FORMAT`."},
+   {"line": 17, "names": ["quiet"], "quote": "- `-q`/`--quiet`: print nothing."},
+   {"line": 54, "names": ["by"], "quote": "| `by` | none | count | level | none | What to group by. |"},
+   {"line": 55, "names": ["file"], "quote": "| `file` | -f | global | none | LOGQ_FILE | Log file to read; standard input when left out. |"},
+   {"line": 56, "names": ["format"], "quote": "| `format` | none | global | text | LOGQ_FORMAT | Output format. |"},
+   {"line": 57, "names": ["ignore-case"], "quote": "| `ignore-case` | -i | search | false | none | Match the text in any case. |"},
+   {"line": 58, "names": ["level"], "quote": "| `level` | -l | search | none | none | Only records at this level or more serious. |"},
+   {"line": 59, "names": ["limit"], "quote": "| `limit` | -n | search | 100 | none | Print at most this many records. |"},
+   {"line": 60, "names": ["lines"], "quote": "| `lines` | -n | head, tail | 10 | none | How many records. |"},
+   {"line": 61, "names": ["quiet"], "quote": "| `quiet` | -q | global | false | none | Print nothing; only the exit code tells the result. |"},
+   {"line": 62, "names": ["since"], "quote": "| `since` | -s | search | none | none | Only records at or after this timestamp (RFC 3339, as the log writes it). |"},
+   {"line": 63, "names": ["target"], "quote": "| `target` | -t | search | none | none | Only records from this target (the part before the colon). |"},
+   {"line": 82, "names": ["level"], "quote": "- `-l`/`--level`: a minimum level. For example, `--level warn` keeps `WARN` and `ERROR` records."},
+   {"line": 83, "names": ["target"], "quote": "- `-t`/`--target`: keep only records whose target (the part before the colon) is exactly the given name."},
+   {"line": 84, "names": ["since"], "quote": "- `-s`/`--since`: keep only records at or after this timestamp (RFC 3339, as the log writes it)."},
+   {"line": 85, "names": ["ignore-case", "target"], "quote": "- `-i`/`--ignore-case`: match the pattern in any case. Without it, matching is case-sensitive. The flag only affects the pattern, not `--target`."},
+   {"line": 86, "names": ["limit"], "quote": "- `-n`/`--limit`: print at most this many matching records, in file order (default 100)."},
+   {"line": 91, "names": ["level"], "quote": "logq -f app.log search GET --level warn"},
+   {"line": 95, "names": ["by"], "quote": "`count` groups all records by level (the default), by target or by hour (`--by level|target|hour`)."},
+   {"line": 97, "names": ["lines"], "quote": "`tail` prints the last `-n`/`--lines` records (default 10), oldest first. If the input has fewer records, it prints them all."},
+   {"line": 101, "names": ["format"], "quote": "`--format` (or `LOGQ_FORMAT`) chooses the output format: `text` (the default), `json`, `csv` or `logfmt`. The format applies to the records printed by `search`, `head` and `tail`, and to the groups printed by `count`."},
+   {"line": 149, "names": ["quiet"], "quote": "`-q`/`--quiet` stops all normal output, but the exit code stays the same. This lets scripts use logq as a test:"},
+   {"line": 152, "names": ["level"], "quote": "if logq -f app.log -q search \"connection reset\" --level error; then"}
   ]},
-  {"doc": "docs/cli-reference.md", "type": "count_grouping", "key": "bb76e4d82e9f3846", "lines": [
-   {"line": 42, "names": ["hour", "level", "target"], "quote": "| `count` | Count records per level, target or hour. | none |"},
-   {"line": 53, "names": ["level"], "quote": "| `by` | none | count | level | none | What to group by. |"},
-   {"line": 70, "names": ["hour"], "quote": "| `hour` | One count per hour of the timestamp. | false |"},
-   {"line": 71, "names": ["level"], "quote": "| `level` | One count per level. | true |"},
-   {"line": 72, "names": ["target"], "quote": "| `target` | One count per target (`http`, `db`, ...). | false |"},
-   {"line": 94, "names": ["hour", "level", "target"], "quote": "`count` groups all records by level (the default), by target or by hour (`--by level|target|hour`). An hour key is the first 13 characters of the timestamp, such as `2026-11-30T09`."}
+  {"doc": "docs/cli-reference.md", "type": "count_grouping", "key": "b09e157ba0ef792b", "lines": [
+   {"line": 42, "names": ["hour", "level", "target"], "quote": "Count records per level, target or hour."},
+   {"line": 71, "names": ["hour"], "quote": "`hour` | One count per hour of the timestamp. | false"},
+   {"line": 72, "names": ["level"], "quote": "`level` | One count per level. | true"},
+   {"line": 73, "names": ["target"], "quote": "`target` | One count per target (`http`, `db`, ...). | false"},
+   {"line": 95, "names": ["hour", "level", "target"], "quote": "`count` groups all records by level (the default), by target or by hour (`--by level|target|hour`)."}
   ]},
-  {"doc": "docs/cli-reference.md", "type": "env_var", "key": "cea619c264ac1db1", "lines": [
+  {"doc": "docs/cli-reference.md", "type": "env_var", "key": "9d9e506acea3b93e", "lines": [
    {"line": 15, "names": ["LOGQ_FILE"], "quote": "- `-f`/`--file`: the log file to read. You can also set it with `LOGQ_FILE`."},
    {"line": 16, "names": ["LOGQ_FORMAT"], "quote": "- `--format`: the output format. You can also set it with `LOGQ_FORMAT`."},
    {"line": 35, "names": ["LOGQ_MAX_LINE"], "quote": "The limit comes from the program's settings and can be set with `LOGQ_MAX_LINE`."},
-   {"line": 54, "names": ["LOGQ_FILE"], "quote": "| `file` | -f | global | none | LOGQ_FILE | Log file to read; standard input when left out. |"},
-   {"line": 55, "names": ["LOGQ_FORMAT"], "quote": "| `format` | none | global | text | LOGQ_FORMAT | Output format. |"},
-   {"line": 100, "names": ["LOGQ_FORMAT"], "quote": "`--format` (or `LOGQ_FORMAT`) chooses the output format: `text` (the default), `json`, `csv` or `logfmt`. The format applies to the records printed by `search` and `tail`, and to the groups printed by `count`."},
-   {"line": 108, "names": ["NO_COLOR"], "quote": "On a terminal, the level is coloured: dim for `TRACE` and `DEBUG`, green for `INFO`, yellow for `WARN` and red for `ERROR`. The test suite sets `NO_COLOR` and gets plain output. For `count`, each line holds a key padded to the width of the longest key, two spaces, then the count:"},
-   {"line": 138, "names": ["LOGQ_MAX_LINE"], "quote": "| 5 | A setting from the environment is invalid, such as a non-numeric `LOGQ_MAX_LINE`. |"}
+   {"line": 55, "names": ["LOGQ_FILE"], "quote": "| `file` | -f | global | none | LOGQ_FILE | Log file to read; standard input when left out. |"},
+   {"line": 56, "names": ["LOGQ_FORMAT"], "quote": "| `format` | none | global | text | LOGQ_FORMAT | Output format. |"},
+   {"line": 101, "names": ["LOGQ_FORMAT"], "quote": "`--format` (or `LOGQ_FORMAT`) chooses the output format: `text` (the default), `json`, `csv` or `logfmt`. The format applies to the records printed by `search`, `head` and `tail`, and to the groups printed by `count`."},
+   {"line": 109, "names": ["NO_COLOR"], "quote": "The test suite sets `NO_COLOR` and gets plain output."},
+   {"line": 139, "names": ["LOGQ_MAX_LINE"], "quote": "| 5 | A setting from the environment is invalid, such as a non-numeric `LOGQ_MAX_LINE`. |"}
   ]},
-  {"doc": "docs/cli-reference.md", "type": "log_level", "key": "92e8fd427fc2780d", "lines": [
-   {"line": 30, "names": ["INFO"], "quote": "2026-11-30T09:15:10Z INFO http: GET /books 200 12ms"},
-   {"line": 77, "names": ["DEBUG", "ERROR", "INFO", "TRACE", "WARN", "WARNING"], "quote": "From least to most serious, the levels are `TRACE`, `DEBUG`, `INFO`, `WARN` and `ERROR`. `logq levels` prints them in that order. Levels in log lines can be written in any case, and `WARNING` counts as `WARN`."},
-   {"line": 81, "names": ["ERROR", "WARN", "warn"], "quote": "- `-l`/`--level`: a minimum level. For example, `--level warn` keeps `WARN` and `ERROR` records."},
-   {"line": 105, "names": ["WARN"], "quote": "2026-11-30T09:15:11Z WARN http: GET /books/99 404 3ms"},
-   {"line": 108, "names": ["DEBUG", "ERROR", "INFO", "TRACE", "WARN"], "quote": "On a terminal, the level is coloured: dim for `TRACE` and `DEBUG`, green for `INFO`, yellow for `WARN` and red for `ERROR`. The test suite sets `NO_COLOR` and gets plain output. For `count`, each line holds a key padded to the width of the longest key, two spaces, then the count:"},
-   {"line": 118, "names": ["warn"], "quote": "{\"line\":3,\"timestamp\":\"2026-11-30T09:15:11Z\",\"level\":\"warn\",\"target\":\"http\",\"message\":\"GET /books/99 404 3ms\"}"},
-   {"line": 126, "names": ["ERROR"], "quote": "5,2026-11-30T10:02:45Z,ERROR,db,\"connection reset, \"\"peer\"\"\""},
-   {"line": 151, "names": ["error"], "quote": "if logq -f app.log -q search \"connection reset\" --level error; then"}
+  {"doc": "docs/cli-reference.md", "type": "log_level", "key": "ee656b525f0468bc", "lines": [
+   {"line": 78, "names": ["DEBUG", "ERROR", "INFO", "TRACE", "WARN", "WARNING"], "quote": "From least to most serious, the levels are `TRACE`, `DEBUG`, `INFO`, `WARN` and `ERROR`. `logq levels` prints them in that order. Levels in log lines can be written in any case, and `WARNING` counts as `WARN`."},
+   {"line": 82, "names": ["ERROR", "WARN", "warn"], "quote": "- `-l`/`--level`: a minimum level. For example, `--level warn` keeps `WARN` and `ERROR` records."},
+   {"line": 91, "names": ["warn"], "quote": "logq -f app.log search GET --level warn"},
+   {"line": 106, "names": ["WARN"], "quote": "2026-11-30T09:15:11Z WARN http: GET /books/99 404 3ms"},
+   {"line": 109, "names": ["DEBUG", "ERROR", "INFO", "TRACE", "WARN"], "quote": "On a terminal, the level is coloured: dim for `TRACE` and `DEBUG`, green for `INFO`, yellow for `WARN` and red for `ERROR`. The test suite sets `NO_COLOR` and gets plain output. For `count`, each line holds a key padded to the width of the longest key, two spaces, then the count:"},
+   {"line": 119, "names": ["warn"], "quote": "{\"line\":3,\"timestamp\":\"2026-11-30T09:15:11Z\",\"level\":\"warn\",\"target\":\"http\",\"message\":\"GET /books/99 404 3ms\"}"},
+   {"line": 127, "names": ["ERROR"], "quote": "5,2026-11-30T10:02:45Z,ERROR,db,\"connection reset, \"\"peer\"\"\""},
+   {"line": 152, "names": ["error"], "quote": "if logq -f app.log -q search \"connection reset\" --level error; then"}
   ]},
-  {"doc": "docs/cli-reference.md", "type": "output_format", "key": "fed5fb14a6029daa", "lines": [
-   {"line": 100, "names": ["csv", "json", "logfmt", "text"], "quote": "`--format` (or `LOGQ_FORMAT`) chooses the output format: `text` (the default), `json`, `csv` or `logfmt`. The format applies to the records printed by `search` and `tail`, and to the groups printed by `count`."},
-   {"line": 102, "names": ["text"], "quote": "**text** writes records much as they appear in the log file. The level is padded to five characters:"},
-   {"line": 115, "names": ["json"], "quote": "**json** writes JSON Lines, one object per line. A record has the fields `line`, `timestamp`, `level` (in lower case), `target` and `message`. A count has the fields `key` and `count`:"},
-   {"line": 122, "names": ["csv"], "quote": "**csv** starts with a header row: `line,timestamp,level,target,message` for records and `key,count` for counts. The level is written in upper case. A field that contains a comma, a double quote or a newline is put in double quotes, and any quotes inside it are doubled:"}
+  {"doc": "docs/cli-reference.md", "type": "output_format", "key": "4f431cdef219e614", "lines": [
+   {"line": 56, "names": ["text"], "quote": "| `format` | none | global | text | LOGQ_FORMAT | Output format. |"},
+   {"line": 101, "names": ["csv", "json", "logfmt", "text"], "quote": "`--format` (or `LOGQ_FORMAT`) chooses the output format: `text` (the default), `json`, `csv` or `logfmt`. The format applies to the records printed by `search`, `head` and `tail`, and to the groups printed by `count`."},
+   {"line": 103, "names": ["text"], "quote": "**text** writes records much as they appear in the log file. The level is padded to five characters:"},
+   {"line": 116, "names": ["json"], "quote": "**json** writes JSON Lines, one object per line. A record has the fields `line`, `timestamp`, `level` (in lower case), `target` and `message`. A count has the fields `key` and `count`:"},
+   {"line": 123, "names": ["csv"], "quote": "**csv** starts with a header row: `line,timestamp,level,target,message` for records and `key,count` for counts. The level is written in upper case. A field that contains a comma, a double quote or a newline is put in double quotes, and any quotes inside it are doubled:"}
   ]},
   {"doc": "docs/configuration.md", "type": "env_var", "key": "ddbb42694ef92719", "lines": [
    {"line": 9, "names": ["LOGQ_FILE", "LOGQ_FORMAT"], "quote": "**Flag defaults.** `LOGQ_FILE` and `LOGQ_FORMAT` are tied to command-line flags in `Cli`. `LOGQ_FILE` gives the value of `-f`/`--file`, and `LOGQ_FORMAT` gives the value of `--format`."},
@@ -216,36 +220,36 @@
    {"line": 35, "names": ["LOGQ_MAX_LINE"], "quote": "| `LOGQ_MAX_LINE` | 8192 | Sets the longest line read, in bytes; longer lines are cut to this length. It must be a positive number. |"},
    {"line": 36, "names": ["NO_COLOR"], "quote": "| `NO_COLOR` | none | When set to any value, turns off colouring of the level in text output. |"}
   ]},
-  {"doc": "docs/development.md", "type": "cargo_alias", "key": "b5a754b40ae855eb", "lines": [
+  {"doc": "docs/development.md", "type": "cargo_alias", "key": "7d5a6b0b34aa5598", "lines": [
    {"line": 27, "names": ["lint", "rel", "t"], "quote": "If you prefer cargo directly, `.cargo/config.toml` defines shorter aliases: `cargo lint`, `cargo t` and `cargo rel`."},
    {"line": 52, "names": ["lint"], "quote": "| `lint` | clippy --all-targets -- -D warnings |"},
    {"line": 53, "names": ["rel"], "quote": "| `rel` | build --release |"},
    {"line": 54, "names": ["t"], "quote": "| `t` | test --all-targets |"},
    {"line": 97, "names": ["t"], "quote": "Run everything with `make test` or `cargo t`."}
   ]},
-  {"doc": "docs/development.md", "type": "cli_command", "key": "f4d3646b55d0d190", "lines": [
-   {"line": 61, "names": ["count", "levels", "search", "tail"], "quote": "The subcommands are `search`, `count`, `tail` and `levels`."},
+  {"doc": "docs/development.md", "type": "cli_command", "key": "62983558d60aa136", "lines": [
+   {"line": 61, "names": ["count", "head", "levels", "search", "tail"], "quote": "The subcommands are `search`, `count`, `head`, `tail` and `levels`."},
    {"line": 65, "names": ["count", "tail"], "quote": "`count` groups records by `GroupBy` (level, target or hour), and `tail` returns the last records."},
-   {"line": 89, "names": ["search"], "quote": "- a search filtered by level"},
+   {"line": 84, "names": ["tail"], "quote": "- level filtering, case-insensitive matching, count ordering and `tail`"},
    {"line": 92, "names": ["count"], "quote": "- `count --by target` output as JSON"},
    {"line": 93, "names": ["tail"], "quote": "- `tail` output as CSV"},
    {"line": 94, "names": ["levels"], "quote": "- the order of `levels`"}
   ]},
-  {"doc": "docs/development.md", "type": "cli_flag", "key": "601c70bac3fc7496", "lines": [
-   {"line": 61, "names": ["--file", "--format", "--quiet", "-f", "-q"], "quote": "- **`cli`**: the clap command line, `Cli` and `Command`. It has the global options `-f`/`--file` (also `LOGQ_FILE`), `--format` (also `LOGQ_FORMAT`, default text) and `-q`/`--quiet`. The subcommands are `search`, `count`, `tail` and `levels`."},
+  {"doc": "docs/development.md", "type": "cli_flag", "key": "8ad5a3a38c6a14e5", "lines": [
+   {"line": 61, "names": ["--file", "--format", "--quiet", "-f", "-q"], "quote": "- **`cli`**: the clap command line, `Cli` and `Command`. It has the global options `-f`/`--file` (also `LOGQ_FILE`), `--format` (also `LOGQ_FORMAT`, default text) and `-q`/`--quiet`. The subcommands are `search`, `count`, `head`, `tail` and `levels`."},
    {"line": 73, "names": ["--format"], "quote": "2. Add a variant to `OutputFormat`. Because it derives `ValueEnum`, `--format` accepts the new variant automatically."},
    {"line": 76, "names": ["--format"], "quote": "The unit test `every_format_has_a_formatter` checks that each variant's `--format` name matches its formatter's `name()`."},
    {"line": 91, "names": ["--quiet", "-q"], "quote": "- quiet mode (`-q`/`--quiet`) printing nothing while still setting the exit code"},
    {"line": 92, "names": ["--by"], "quote": "- `count --by target` output as JSON"}
   ]},
-  {"doc": "docs/development.md", "type": "env_var", "key": "4047092423111816", "lines": [
-   {"line": 61, "names": ["LOGQ_FILE", "LOGQ_FORMAT"], "quote": "- **`cli`**: the clap command line, `Cli` and `Command`. It has the global options `-f`/`--file` (also `LOGQ_FILE`), `--format` (also `LOGQ_FORMAT`, default text) and `-q`/`--quiet`. The subcommands are `search`, `count`, `tail` and `levels`."},
+  {"doc": "docs/development.md", "type": "env_var", "key": "a63d72220b4848f5", "lines": [
+   {"line": 61, "names": ["LOGQ_FILE", "LOGQ_FORMAT"], "quote": "- **`cli`**: the clap command line, `Cli` and `Command`. It has the global options `-f`/`--file` (also `LOGQ_FILE`), `--format` (also `LOGQ_FORMAT`, default text) and `-q`/`--quiet`. The subcommands are `search`, `count`, `head`, `tail` and `levels`."},
    {"line": 62, "names": ["LOGQ_MAX_LINE", "NO_COLOR"], "quote": "- **`config`**: `Settings::from_env` reads `LOGQ_MAX_LINE` (a positive number, default `DEFAULT_MAX_LINE` = 8192) and `NO_COLOR` (if set, colour is off)."},
    {"line": 82, "names": ["LOGQ_MAX_LINE"], "quote": "- default settings and rejection of a bad `LOGQ_MAX_LINE`"},
    {"line": 87, "names": ["LOGQ_FILE", "LOGQ_FORMAT", "LOGQ_MAX_LINE", "NO_COLOR"], "quote": "End-to-end tests are in `tests/cli.rs`. They run the built binary (`CARGO_BIN_EXE_logq`) against `tests/data/app.log`. That file is a small log with ten lines, one of which is not a record. Each run removes `LOGQ_FILE`, `LOGQ_FORMAT` and `LOGQ_MAX_LINE` from the environment and sets `NO_COLOR`, so the results don't depend on the developer's environment. The tests check:"},
    {"line": 95, "names": ["LOGQ_MAX_LINE"], "quote": "- the separate exit codes: 2 for a missing file, 3 for a blank pattern, 4 for a file with no records, and 5 for an invalid `LOGQ_MAX_LINE`"}
   ]},
-  {"doc": "docs/development.md", "type": "make_target", "key": "b89e6f711b75f77d", "lines": [
+  {"doc": "docs/development.md", "type": "make_target", "key": "49e1f0353067ca86", "lines": [
    {"line": 18, "names": ["build"], "quote": "1. **Build:** `make build` runs `cargo build --release` and produces `target/release/logq`."},
    {"line": 19, "names": ["test"], "quote": "2. **Test:** `make test` runs `cargo test --all-targets`."},
    {"line": 20, "names": ["lint"], "quote": "3. **Lint:** `make lint` runs `cargo clippy --all-targets -- -D warnings`, so any clippy warning fails the build."},
@@ -255,11 +259,11 @@
    {"line": 24, "names": ["PREFIX", "install"], "quote": "7. **Install:** `make install` builds first, then copies the binary to `$(PREFIX)/bin/logq` with mode 755. `PREFIX` defaults to `$(HOME)/.local`. Because it is set with `?=`, you can override it from the environment or on the make command line."},
    {"line": 25, "names": ["clean"], "quote": "8. **Clean:** `make clean` runs `cargo clean`."},
    {"line": 36, "names": ["build"], "quote": "| `build` | cargo build --release | none |"},
-   {"line": 37, "names": ["check", "lint", "test"], "quote": "| `check` | cargo fmt --all -- --check | lint test |"},
+   {"line": 37, "names": ["check"], "quote": "| `check` | cargo fmt --all -- --check | lint test |"},
    {"line": 38, "names": ["clean"], "quote": "| `clean` | cargo clean | none |"},
    {"line": 39, "names": ["doc"], "quote": "| `doc` | cargo doc --no-deps | none |"},
    {"line": 40, "names": ["fmt"], "quote": "| `fmt` | cargo fmt --all | none |"},
-   {"line": 41, "names": ["PREFIX", "build", "install"], "quote": "| `install` | install -Dm755 target/release/logq $(PREFIX)/bin/logq | build |"},
+   {"line": 41, "names": ["PREFIX", "install"], "quote": "| `install` | install -Dm755 target/release/logq $(PREFIX)/bin/logq | build |"},
    {"line": 42, "names": ["lint"], "quote": "| `lint` | cargo clippy --all-targets -- -D warnings | none |"},
    {"line": 43, "names": ["PREFIX"], "quote": "| `PREFIX` | none | none |"},
    {"line": 44, "names": ["test"], "quote": "| `test` | cargo test --all-targets | none |"},
@@ -327,20 +331,20 @@
  "written": {
   "ai:AGENTS.md#agents-commands": "- `cargo build --release`: Build release binary\n- `make build`: Build release binary\n- `cargo test --all-targets`: Run tests\n- `make test`: Run tests\n- `cargo clippy --all-targets -- -D warnings`: Lint\n- `make lint`: Lint\n- `cargo fmt --all`: Format code\n- `make fmt`: Format code\n- `cargo fmt --all -- --check`: Check formatting\n- `make check`: Lint, test and format check\n- `make install`: Install binary to $(PREFIX)/bin\n- `make clean`: Remove build artifacts\n- `cargo doc --no-deps`: Build documentation\n- `make doc`: Build documentation\n- `cargo rel`: Build release binary (alias)\n- `cargo t`: Run tests (alias)\n- `cargo lint`: Lint (alias)",
   "ai:AGENTS.md#agents-docs": "- [logq](README.md)\n- [logq command-line reference](docs/cli-reference.md)\n- [Configuration](docs/configuration.md)\n- [Building, testing and contributing](docs/development.md)\n- [Using logq](docs/usage.md)",
-  "ai:AGENTS.md#agents-facts": "- **cli_command** (4): Each subcommand of the logq CLI, i.e. each variant of the clap `Command` enum (derived with Subcommand), with its doc comment as description. Documented in `README.md`, `docs/development.md`, `docs/cli-reference.md`.\n  `count`, `levels`, `search`, `tail`\n- **cli_flag** (10): Each `#[arg(...)]` option on the `Cli` struct or a `Command` variant, with its short and long names, the subcommand it belongs to (or global), its default and its doc comment; leave out hidden arguments. Documented in `README.md`, `docs/development.md`, `docs/usage.md`, `docs/cli-reference.md`.\n  `by`, `file`, `format`, `ignore-case`, `level`, `limit`, `lines`, `quiet`, `since`, `target`\n- **env_var** (4): Each environment variable the program reads, from `env = \"...\"` in clap arguments or from `get(\"...\")` / `std::env::var` calls; leave out variables only set or removed in tests. Documented in `README.md`, `docs/development.md`, `docs/usage.md`, `docs/configuration.md`, `docs/cli-reference.md`.\n  `LOGQ_FILE`, `LOGQ_FORMAT`, `LOGQ_MAX_LINE`, `NO_COLOR`\n- **output_format** (4): Each variant of the `OutputFormat` enum that `--format` accepts, with its doc comment and the shape of its output (e.g. CSV header, JSON Lines fields). Documented in `README.md`, `docs/usage.md`, `docs/cli-reference.md`.\n  `csv`, `json`, `logfmt`, `text`\n- **count_grouping** (3): Each variant of the `GroupBy` enum that `count --by` accepts, with its doc comment. Documented in `README.md`, `docs/usage.md`, `docs/cli-reference.md`.\n  `hour`, `level`, `target`\n- **log_level** (5): Each variant of the `Level` enum, in order from least to most serious, with any extra spellings `from_str` accepts (such as WARNING for WARN). Documented in `README.md`, `docs/usage.md`, `docs/cli-reference.md`.\n  `debug`, `error`, `info`, `trace`, `warn`\n- **exit_code** (5): Each variant of the `LogqError` enum with the process exit code `LogqError::exit_code` returns for it. Documented in `README.md`, `docs/usage.md`.\n  `BadTimestamp`, `EmptyPattern`, `Io`, `NoRecords`, `Setting`\n- **make_target** (9): Each target in the Makefile and the command it runs, plus variables a user may set such as PREFIX. Documented in `docs/development.md`.\n  `build`, `check`, `clean`, `doc`, `fmt`, `install`, `lint`, `PREFIX`, `test`\n- **cargo_alias** (3): Each alias in the [alias] table of the cargo config and the cargo command it expands to. Documented in `docs/development.md`.\n  `lint`, `rel`, `t`",
+  "ai:AGENTS.md#agents-facts": "- **cli_command** (5): Each subcommand of the logq CLI, i.e. each variant of the clap `Command` enum (derived with Subcommand), with its doc comment as description. Documented in `README.md`, `docs/development.md`, `docs/cli-reference.md`.\n  `count`, `head`, `levels`, `search`, `tail`\n- **cli_flag** (10): Each `#[arg(...)]` option on the `Cli` struct or a `Command` variant, with its short and long names, the subcommand it belongs to (or global), its default and its doc comment; leave out hidden arguments. Documented in `README.md`, `docs/development.md`, `docs/usage.md`, `docs/cli-reference.md`.\n  `by`, `file`, `format`, `ignore-case`, `level`, `limit`, `lines`, `quiet`, `since`, `target`\n- **env_var** (4): Each environment variable the program reads, from `env = \"...\"` in clap arguments or from `get(\"...\")` / `std::env::var` calls; leave out variables only set or removed in tests. Documented in `README.md`, `docs/development.md`, `docs/usage.md`, `docs/configuration.md`, `docs/cli-reference.md`.\n  `LOGQ_FILE`, `LOGQ_FORMAT`, `LOGQ_MAX_LINE`, `NO_COLOR`\n- **output_format** (4): Each variant of the `OutputFormat` enum that `--format` accepts, with its doc comment and the shape of its output (e.g. CSV header, JSON Lines fields). Documented in `README.md`, `docs/usage.md`, `docs/cli-reference.md`.\n  `csv`, `json`, `logfmt`, `text`\n- **count_grouping** (3): Each variant of the `GroupBy` enum that `count --by` accepts, with its doc comment. Documented in `README.md`, `docs/usage.md`, `docs/cli-reference.md`.\n  `hour`, `level`, `target`\n- **log_level** (5): Each variant of the `Level` enum, in order from least to most serious, with any extra spellings `from_str` accepts (such as WARNING for WARN). Documented in `README.md`, `docs/usage.md`, `docs/cli-reference.md`.\n  `debug`, `error`, `info`, `trace`, `warn`\n- **exit_code** (5): Each variant of the `LogqError` enum with the process exit code `LogqError::exit_code` returns for it. Documented in `README.md`, `docs/usage.md`.\n  `BadTimestamp`, `EmptyPattern`, `Io`, `NoRecords`, `Setting`\n- **make_target** (9): Each target in the Makefile and the command it runs, plus variables a user may set such as PREFIX. Documented in `docs/development.md`.\n  `build`, `check`, `clean`, `doc`, `fmt`, `install`, `lint`, `PREFIX`, `test`\n- **cargo_alias** (3): Each alias in the [alias] table of the cargo config and the cargo command it expands to. Documented in `docs/development.md`.\n  `lint`, `rel`, `t`",
   "ai:AGENTS.md#agents-layout": "- `./` (4 files, top level): logq is a Rust CLI (crate `logq` v0.3.0) for searching, counting and following structured log files. ([card](ai-docs/cards/root.md))\n- `.cargo/` (1 file): Defines three short `cargo` aliases under `[alias]` in `.cargo/config.toml`: `lint` (clippy with warnings as errors), `t` (run tests for all targets), and... ([card](ai-docs/cards/cargo.md))\n- `.github/` (2 files): Defines the GitHub Actions workflow \"Docs\" that runs the docnevis action to check docs on pull requests and open doc-fix pull requests on pushes to main. ([card](ai-docs/cards/github.md))\n- `src/` (8 files): logq's src/ module: the library and binary behind the `logq` CLI, which searches, counts, tails and lists levels of structured log files. ([card](ai-docs/cards/src.md))\n- `tests/` (2 files): Integration tests for the `logq` binary, run as a user would: they invoke the compiled CLI against a fixture log file and assert on stdout, stderr, and exit... ([card](ai-docs/cards/tests.md))",
-  "ai:AGENTS.md#agents-overview": "logq is a Rust command-line tool (edition 2024, minimum Rust 1.85) for searching, counting and following structured log files. The CLI is built with clap and uses four subcommands, `search`, `count`, `levels` and `tail`, defined as variants of the `Command` enum. Output can be text, JSON, logfmt or CSV through the `OutputFormat` enum. `count --by` groups results by level, target or hour. Settings such as `LOGQ_FILE`, `LOGQ_FORMAT` and `LOGQ_MAX_LINE` can come from environment variables, and `NO_COLOR` is respected. Errors are variants of `LogqError`, and each one maps to its own process exit code. The release build produces the binary `target/release/logq`.",
+  "ai:AGENTS.md#agents-overview": "logq is a Rust command-line tool (edition 2024, minimum Rust 1.85) for searching, counting and following structured log files. The CLI is built with clap and uses five subcommands, `search`, `count`, `levels`, `head` and `tail`, defined as variants of the `Command` enum. Output can be text, JSON, logfmt or CSV through the `OutputFormat` enum. `count --by` groups results by level, target or hour. Settings such as `LOGQ_FILE`, `LOGQ_FORMAT` and `LOGQ_MAX_LINE` can come from environment variables, and `NO_COLOR` is respected. Errors are variants of `LogqError`, and each one maps to its own process exit code. The release build produces the binary `target/release/logq`.",
   "ai:AGENTS.md#agents-rules": "- Sections between `docnevis:begin` and `docnevis:end` markers, in these docs and in\n  this file, are generated. Change the code or `.docnevis.yml`, not the generated text.\n- After changing code, run `docnevis check` to see which docs it made outdated, and\n  `docnevis run --mode write` to update them.\n- `.docnevis/decisions.json` records parts of the docs reviewed as \"no change needed\".",
   "ai:CLAUDE.md": "7b3a44646a69acbd",
   "ai:ai-docs/cards/cargo.md": "bada24c66b8fe7a6",
   "ai:ai-docs/cards/github.md": "67c953f23f11c188",
   "ai:ai-docs/cards/root.md": "d2eef90fe488ec08",
-  "ai:ai-docs/cards/src.md": "df69c35052492e2c",
-  "ai:ai-docs/cards/tests.md": "2494c8dffa800a38",
-  "ai:llms-full.txt": "9e1a9dec892e0696",
+  "ai:ai-docs/cards/src.md": "84dfb40653c03512",
+  "ai:ai-docs/cards/tests.md": "38334d60fac4ded2",
+  "ai:llms-full.txt": "85d7eaa764ac06fd",
   "ai:llms.txt": "904631764297cdd1",
-  "docs/cli-reference.md#cli-reference-cli-command": "| Command | Description | Arguments |\n| --- | --- | --- |\n| `count` | Count records per level, target or hour. | none |\n| `levels` | List the levels logq knows, least serious first. | none |\n| `search` | Print the records whose message contains a text. | pattern: String, the text to find in the message (positional). |\n| `tail` | Print the last records of the file. | none |",
-  "docs/cli-reference.md#cli-reference-cli-flag": "| Flag | Short | Command | Default | Environment | Description |\n| --- | --- | --- | --- | --- | --- |\n| `by` | none | count | level | none | What to group by. |\n| `file` | -f | global | none | LOGQ_FILE | Log file to read; standard input when left out. |\n| `format` | none | global | text | LOGQ_FORMAT | Output format. |\n| `ignore-case` | -i | search | false | none | Match the text in any case. |\n| `level` | -l | search | none | none | Only records at this level or more serious. |\n| `limit` | -n | search | 100 | none | Print at most this many records. |\n| `lines` | -n | tail | 10 | none | How many records. |\n| `quiet` | -q | global | false | none | Print nothing; only the exit code tells the result. |\n| `since` | -s | search | none | none | Only records at or after this timestamp (RFC 3339, as the log writes it). |\n| `target` | -t | search | none | none | Only records from this target (the part before the colon). |",
+  "docs/cli-reference.md#cli-reference-cli-command": "| Command | Description | Arguments |\n| --- | --- | --- |\n| `count` | Count records per level, target or hour. | none |\n| `head` | Print the first records of the file. | none |\n| `levels` | List the levels logq knows, least serious first. | none |\n| `search` | Print the records whose message contains a text. | pattern: String, the text to find in the message (positional). |\n| `tail` | Print the last records of the file. | none |",
+  "docs/cli-reference.md#cli-reference-cli-flag": "| Flag | Short | Command | Default | Environment | Description |\n| --- | --- | --- | --- | --- | --- |\n| `by` | none | count | level | none | What to group by. |\n| `file` | -f | global | none | LOGQ_FILE | Log file to read; standard input when left out. |\n| `format` | none | global | text | LOGQ_FORMAT | Output format. |\n| `ignore-case` | -i | search | false | none | Match the text in any case. |\n| `level` | -l | search | none | none | Only records at this level or more serious. |\n| `limit` | -n | search | 100 | none | Print at most this many records. |\n| `lines` | -n | head, tail | 10 | none | How many records. |\n| `quiet` | -q | global | false | none | Print nothing; only the exit code tells the result. |\n| `since` | -s | search | none | none | Only records at or after this timestamp (RFC 3339, as the log writes it). |\n| `target` | -t | search | none | none | Only records from this target (the part before the colon). |",
   "docs/cli-reference.md#cli-reference-count-grouping": "| Value | Description | Default |\n| --- | --- | --- |\n| `hour` | One count per hour of the timestamp. | false |\n| `level` | One count per level. | true |\n| `target` | One count per target (`http`, `db`, ...). | false |",
   "docs/configuration.md#configuration-env-var": "| Variable | Default | Effect |\n| --- | --- | --- |\n| `LOGQ_FILE` | Standard input | Sets the log file to read when the -f option is not given. |\n| `LOGQ_FORMAT` | text | Sets the output format when the --format option is not given. |\n| `LOGQ_MAX_LINE` | 8192 | Sets the longest line read, in bytes; longer lines are cut to this length. It must be a positive number. |\n| `NO_COLOR` | none | When set to any value, turns off colouring of the level in text output. |",
   "docs/development.md#development-cargo-alias": "| Alias | Expands to |\n| --- | --- |\n| `lint` | clippy --all-targets -- -D warnings |\n| `rel` | build --release |\n| `t` | test --all-targets |",

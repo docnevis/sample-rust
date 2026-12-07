@@ -6,13 +6,13 @@ the text outside them freely.
 
 ## Overview
 
-<!-- docnevis:begin id=agents-overview source=12efa323a66e750d -->
-logq is a Rust command-line tool (edition 2024, minimum Rust 1.85) for searching, counting and following structured log files. The CLI is built with clap and uses four subcommands, `search`, `count`, `levels` and `tail`, defined as variants of the `Command` enum. Output can be text, JSON, logfmt or CSV through the `OutputFormat` enum. `count --by` groups results by level, target or hour. Settings such as `LOGQ_FILE`, `LOGQ_FORMAT` and `LOGQ_MAX_LINE` can come from environment variables, and `NO_COLOR` is respected. Errors are variants of `LogqError`, and each one maps to its own process exit code. The release build produces the binary `target/release/logq`.
+<!-- docnevis:begin id=agents-overview source=62020745093a1859 -->
+logq is a Rust command-line tool (edition 2024, minimum Rust 1.85) for searching, counting and following structured log files. The CLI is built with clap and uses five subcommands, `search`, `count`, `levels`, `head` and `tail`, defined as variants of the `Command` enum. Output can be text, JSON, logfmt or CSV through the `OutputFormat` enum. `count --by` groups results by level, target or hour. Settings such as `LOGQ_FILE`, `LOGQ_FORMAT` and `LOGQ_MAX_LINE` can come from environment variables, and `NO_COLOR` is respected. Errors are variants of `LogqError`, and each one maps to its own process exit code. The release build produces the binary `target/release/logq`.
 <!-- docnevis:end -->
 
 ## Commands
 
-<!-- docnevis:begin id=agents-commands source=12efa323a66e750d -->
+<!-- docnevis:begin id=agents-commands source=62020745093a1859 -->
 - `cargo build --release`: Build release binary
 - `make build`: Build release binary
 - `cargo test --all-targets`: Run tests
@@ -45,8 +45,8 @@ logq is a Rust command-line tool (edition 2024, minimum Rust 1.85) for searching
 ## What the code defines
 
 <!-- docnevis:begin id=agents-facts -->
-- **cli_command** (4): Each subcommand of the logq CLI, i.e. each variant of the clap `Command` enum (derived with Subcommand), with its doc comment as description. Documented in `README.md`, `docs/development.md`, `docs/cli-reference.md`.
-  `count`, `levels`, `search`, `tail`
+- **cli_command** (5): Each subcommand of the logq CLI, i.e. each variant of the clap `Command` enum (derived with Subcommand), with its doc comment as description. Documented in `README.md`, `docs/development.md`, `docs/cli-reference.md`.
+  `count`, `head`, `levels`, `search`, `tail`
 - **cli_flag** (10): Each `#[arg(...)]` option on the `Cli` struct or a `Command` variant, with its short and long names, the subcommand it belongs to (or global), its default and its doc comment; leave out hidden arguments. Documented in `README.md`, `docs/development.md`, `docs/usage.md`, `docs/cli-reference.md`.
   `by`, `file`, `format`, `ignore-case`, `level`, `limit`, `lines`, `quiet`, `since`, `target`
 - **env_var** (4): Each environment variable the program reads, from `env = "..."` in clap arguments or from `get("...")` / `std::env::var` calls; leave out variables only set or removed in tests. Documented in `README.md`, `docs/development.md`, `docs/usage.md`, `docs/configuration.md`, `docs/cli-reference.md`.

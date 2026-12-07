@@ -58,7 +58,7 @@ The release profile turns on link-time optimisation (`lto = true`) and strips th
 
 `src/lib.rs` declares the modules and re-exports their main types:
 
-- **`cli`**: the clap command line, `Cli` and `Command`. It has the global options `-f`/`--file` (also `LOGQ_FILE`), `--format` (also `LOGQ_FORMAT`, default text) and `-q`/`--quiet`. The subcommands are `search`, `count`, `tail` and `levels`.
+- **`cli`**: the clap command line, `Cli` and `Command`. It has the global options `-f`/`--file` (also `LOGQ_FILE`), `--format` (also `LOGQ_FORMAT`, default text) and `-q`/`--quiet`. The subcommands are `search`, `count`, `head`, `tail` and `levels`.
 - **`config`**: `Settings::from_env` reads `LOGQ_MAX_LINE` (a positive number, default `DEFAULT_MAX_LINE` = 8192) and `NO_COLOR` (if set, colour is off).
 - **`error`**: `LogqError` and `exit_code`. The codes are 2 for an I/O error, 3 for an empty pattern, 4 for no records and 5 for a bad setting.
 - **`format`**: the `Formatter` trait and its implementations `TextFormatter`, `JsonFormatter` (JSON Lines) and `CsvFormatter`. `OutputFormat` selects which one to use.
