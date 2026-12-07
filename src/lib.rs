@@ -106,6 +106,14 @@ pub fn run(cli: &Cli, settings: &Settings, out: &mut dyn Write) -> Result<i32, L
                 .map_err(stdout_error)?;
             Ok(0)
         }
+        Command::Head { lines } => {
+            formatter.begin(sink).map_err(stdout_error)?;
+            for r in query::head(&records, *lines) {
+                formatter.record(sink, r).map_err(stdout_error)?;
+            }
+            formatter.end(sink).map_err(stdout_error)?;
+            Ok(0)
+        }
         Command::Tail { lines } => {
             formatter.begin(sink).map_err(stdout_error)?;
             for r in query::tail(&records, *lines) {

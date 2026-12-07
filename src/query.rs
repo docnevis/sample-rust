@@ -93,6 +93,11 @@ pub fn count(records: &[Record], by: GroupBy) -> Vec<(String, usize)> {
 }
 
 /// The last `n` records, oldest first.
+/// The first `n` records (all of them when there are fewer).
+pub fn head(records: &[Record], n: usize) -> &[Record] {
+    &records[..n.min(records.len())]
+}
+
 pub fn tail(records: &[Record], n: usize) -> &[Record] {
     &records[records.len().saturating_sub(n)..]
 }
