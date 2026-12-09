@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "sources": {
+    "github.com/docnevis/sample-rust": {
+      "commit": "6e29ec1dfb78b67336d4b0e362714253f7ac6ea2",
+      "facts_sha256": "c288b9dd261ef73646dc74ef5ed107b725853933a584c549a343dbbd7897a2e4",
+      "synced_at": "2026-12-09T20:32:59+00:00"
+    }
+  }
+}

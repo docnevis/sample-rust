@@ -1,0 +1,137 @@
+# DocNevis recipes: search rules written by AI and accepted only after they
+# reproduced the AI's verified facts exactly.
+# Re-learn with `docnevis recipes learn`.
+version: 1
+recipes:
+- fact_type: cli_command
+  glob: src/cli.rs
+  pattern: (?<=^    /// (?P<description>[^\n]*)\n)    (?P<name>[A-Z]\w*)(?= \{|,|\()
+  exclude: {}
+  name_format: '{name|kebab}'
+  written_by: claude-opus-5-5
+  verified:
+    commit: 448140e92fdd7e1e3f8b838cd5b2354ec522cad6
+    facts: 4
+    date: '2026-12-01'
+- fact_type: cli_flag
+  glob: src/**/*.rs
+  pattern: '^[ \t]*/// (?P<description>[^\n]*)\n[ \t]*#\[arg\((?![^\n]*\bhide\b)(?=(?:[^\n]*?\benv = "(?P<env>[^"]+)")?)(?=(?:[^\n]*?\bdefault_value_t = (?:\w+::)*(?P<default>[\w.]+))?)[^\n]*\)\]\n[ \t]*(?:pub )?(?P<name>[a-z0-9]+):'
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 448140e92fdd7e1e3f8b838cd5b2354ec522cad6
+    facts: 9
+    date: '2026-12-01'
+- fact_type: cli_flag
+  glob: src/**/*.rs
+  pattern: '^[ \t]*/// (?P<description>[^\n]*)\n[ \t]*#\[arg\((?![^\n]*\bhide\b)(?=(?:[^\n]*?\benv = "(?P<env>[^"]+)")?)(?=(?:[^\n]*?\bdefault_value_t = (?:\w+::)*(?P<default>[\w.]+))?)[^\n]*\)\]\n[ \t]*(?:pub )?(?P<w1>[a-z0-9]+)_(?P<w2>[a-z0-9]+):'
+  exclude: {}
+  name_format: '{w1}-{w2}'
+  written_by: claude-opus-5-5
+  verified:
+    commit: 448140e92fdd7e1e3f8b838cd5b2354ec522cad6
+    facts: 9
+    date: '2026-12-01'
+- fact_type: cli_flag
+  glob: src/**/*.rs
+  pattern: '^[ \t]*/// (?P<description>[^\n]*)\n[ \t]*#\[arg\((?![^\n]*\bhide\b)(?=(?:[^\n]*?\benv = "(?P<env>[^"]+)")?)(?=(?:[^\n]*?\bdefault_value_t = (?:\w+::)*(?P<default>[\w.]+))?)[^\n]*\)\]\n[ \t]*(?:pub )?(?P<w1>[a-z0-9]+)_(?P<w2>[a-z0-9]+)_(?P<w3>[a-z0-9]+):'
+  exclude: {}
+  name_format: '{w1}-{w2}-{w3}'
+  written_by: claude-opus-5-5
+  verified:
+    commit: 448140e92fdd7e1e3f8b838cd5b2354ec522cad6
+    facts: 9
+    date: '2026-12-01'
+- fact_type: env_var
+  glob: src/*.rs
+  pattern: '#\[arg\([^\]\n]*?\benv\s*=\s*"(?P<name>[A-Za-z_][A-Za-z0-9_]*)"'
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 448140e92fdd7e1e3f8b838cd5b2354ec522cad6
+    facts: 4
+    date: '2026-12-01'
+- fact_type: env_var
+  glob: src/*.rs
+  pattern: (?:(?<![.\w])get|\benv::var(?:_os)?)\(\s*"(?P<name>[A-Za-z_][A-Za-z0-9_]*)"\s*\)
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 448140e92fdd7e1e3f8b838cd5b2354ec522cad6
+    facts: 4
+    date: '2026-12-01'
+- fact_type: output_format
+  glob: src/format.rs
+  pattern: ^[ \t]+///[ \t]*(?P<description>[^\n]*?)[ \t]*\n(?:[ \t]+#\[default\][ \t]*\n)?[ \t]+(?P<variant>[A-Z]\w*),?[ \t]*$
+  exclude: {}
+  name_format: '{variant|lower}'
+  written_by: claude-opus-5-5
+  verified:
+    commit: 448140e92fdd7e1e3f8b838cd5b2354ec522cad6
+    facts: 3
+    date: '2026-12-01'
+- fact_type: count_grouping
+  glob: src/query.rs
+  pattern: (?<=\benum GroupBy\s*\{[^{}]*)^[ \t]*///[ \t]?(?P<description>[^\n]*)\n(?:[ \t]*#\[default\][ \t]*\n)?[ \t]*(?P<name>[A-Z]\w*)\b
+  exclude: {}
+  name_format: '{name|kebab}'
+  written_by: claude-opus-5-5
+  verified:
+    commit: 448140e92fdd7e1e3f8b838cd5b2354ec522cad6
+    facts: 3
+    date: '2026-12-01'
+- fact_type: log_level
+  glob: src/**/*.rs
+  pattern: (?<=\benum Level\s*\{[^}]*)^[ \t]+(?P<name>[A-Z][A-Za-z0-9_]*)[ \t]*,?[ \t]*$
+  exclude: {}
+  name_format: '{name|kebab}'
+  written_by: claude-opus-5-5
+  verified:
+    commit: 448140e92fdd7e1e3f8b838cd5b2354ec522cad6
+    facts: 5
+    date: '2026-12-01'
+- fact_type: exit_code
+  glob: src/error.rs
+  pattern: ^[ \t]*LogqError::(?P<name>\w+)(?:[ \t]*\{[^}\n]*\})?[ \t]*=>[ \t]*(?P<code>\d+)[ \t]*,
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 448140e92fdd7e1e3f8b838cd5b2354ec522cad6
+    facts: 4
+    date: '2026-12-01'
+- fact_type: make_target
+  glob: Makefile
+  pattern: ^(?P<name>[A-Za-z0-9_][A-Za-z0-9_.-]*):(?!=)[ \t]+(?P<dependencies>[^\s=#][^\n#]*?)[ \t]*\n\t(?P<command>[^\n]+)
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 448140e92fdd7e1e3f8b838cd5b2354ec522cad6
+    facts: 8
+    date: '2026-12-01'
+- fact_type: make_target
+  glob: Makefile
+  pattern: ^(?P<name>[A-Za-z0-9_][A-Za-z0-9_.-]*):(?!=)[ \t]*\n\t(?P<command>[^\n]+)
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 448140e92fdd7e1e3f8b838cd5b2354ec522cad6
+    facts: 8
+    date: '2026-12-01'
+- fact_type: make_target
+  glob: Makefile
+  pattern: ^(?P<name>[A-Za-z_][A-Za-z0-9_]*)[ \t]*[?:+]?=
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 448140e92fdd7e1e3f8b838cd5b2354ec522cad6
+    facts: 8
+    date: '2026-12-01'
+- fact_type: cargo_alias
+  glob: .cargo/config.toml
+  pattern: (?<=^\[alias\][^\[]*)^(?P<name>[A-Za-z0-9_-]+)[ \t]*=[ \t]*"(?P<expands_to>[^"\n]*)"
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 448140e92fdd7e1e3f8b838cd5b2354ec522cad6
+    facts: 3
+    date: '2026-12-01'

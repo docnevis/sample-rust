@@ -1,0 +1,5 @@
+# Shortcuts for `cargo <alias>`.
+[alias]
+lint = "clippy --all-targets -- -D warnings"
+t = "test --all-targets"
+rel = "build --release"
